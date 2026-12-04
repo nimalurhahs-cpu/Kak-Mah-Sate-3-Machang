@@ -267,7 +267,7 @@ body.hascart .sticker{display:none}
 .sv{background:#2a1a11;border:1px solid #4a3020;border-radius:18px;padding:22px 18px;text-align:center}
 .sv svg{width:62px;height:62px;padding:12px;border-radius:50%;background:#b3261e;color:#fff;margin-bottom:12px}
 .sv h3{font-size:19px;color:#fff;margin-bottom:6px}.sv p{margin:0;color:#cdb8a2;font-size:15px}
-.svcta{text-align:center;margin-top:28px}
+.svcta{text-align:center;margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:18px 0 24px;font-size:17px}
 .info dt{color:var(--kunyit);font-weight:800}.info dd{margin:0;color:#ffe3dd}
 .galeri h2{font-size:clamp(30px,4vw,44px);margin-bottom:20px}.galeri h2 span{color:var(--red)}
@@ -322,7 +322,51 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
  .hgrid{gap:14px}
  .hero .sdots{bottom:8px}
 }
-.hero .vnote{font-size:13px;margin:0;max-width:none;color:#cdb8a2;opacity:1}
+.hero .vnote{font-size:13px;margin:0;max-width:none;color:#cdb8a2;opacity:1}/* ===== tab menu, kuantiti, habis, bilik ===== */
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);margin:14px calc(-1 * max(5vw,16px)) 0;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}
+.tabin{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tabin::-webkit-scrollbar{display:none}
+.tabin button{flex:none;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:16px;cursor:pointer}
+.tabin button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tabin button[data-tab=bilik]{border-color:var(--kunyit)}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.subs:empty{display:none}
+.subs button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font-weight:700;font-size:15px;cursor:pointer}
+.subs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec[hidden]{display:none}
+.desc{margin:0;font-size:14px;color:var(--mute);line-height:1.4}
+.ctl{display:flex;justify-content:flex-end}
+.step{display:flex;align-items:center;gap:4px;background:var(--red);border-radius:999px;padding:3px}
+.step button{width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--red);font-size:22px;font-weight:900;line-height:1;cursor:pointer}
+.step span{min-width:44px;text-align:center;color:#fff;font-weight:900;font-size:17px;white-space:nowrap}
+.step small{font-size:12px;font-weight:700}
+#sate .step,.sec[data-id=sate] .step{background:#f4b531}.sec[data-id=sate] .step span{color:#2a1606}
+.card.off{opacity:.6}.card.off .pic{filter:grayscale(1)}
+.habis{position:absolute;top:10px;left:10px;z-index:2;background:#22160f;color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:4px 12px}
+.offtx{font-weight:800;font-size:14px;color:var(--mute);white-space:nowrap}
+.badge.on{z-index:2}
+.sec[data-id=sate]{background:radial-gradient(120% 120% at 20% 0%,#3a2416,#140c08 70%);color:#f7ecdf;border-radius:24px;padding:clamp(18px,3vw,32px);margin-top:20px;border:1px solid #5a3a22}
+.sec[data-id=sate] .sub{color:#e0cdb9}
+.sec[data-id=sate] .card{background:#20150e;border-color:#4a3020;color:#f7ecdf}
+.sec[data-id=sate] .code{color:#f4b531}.sec[data-id=sate] .add{background:#f4b531;color:#2a1606}
+.sec[data-id=sate] .price small{color:#cdb8a2}
+.sec[data-id=set] .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.sec[data-id=set] .card h4{font-size:19px}
+.bilik{margin-top:22px}
+.bilik[hidden]{display:none}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.binfo{background:#1a110c;color:#f7ecdf;border-radius:22px;padding:24px}
+.binfo h3{font-size:clamp(26px,3vw,34px);color:var(--kunyit);margin-bottom:10px}
+.binfo p{color:#e3d3c4;margin:0 0 12px}
+.binfo ul{margin:0 0 16px;padding-left:20px;color:#d9c8b8;display:grid;gap:6px}
+.binfo img{width:100%;border-radius:14px;display:block}
+.bform{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 22px 22px}
+.bform input[type=text],.bform input[type=date],.bform input[type=time],.bform input[type=number],.bform select,.bform textarea{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;font-size:16px}
+.bform textarea{min-height:80px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:80;background:#22160f;color:#fff;padding:12px 18px;border-radius:14px;max-width:min(520px,92vw);box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700;font-size:15px}
+@media(max-width:860px){.bgrid{grid-template-columns:1fr}.binfo{order:2}}
+@media(max-width:600px){.tabin button{font-size:15px;padding:0 14px;min-height:44px}.step button{width:34px;height:34px}.step span{min-width:36px;font-size:15px}.ctl{width:100%}.ctl .add{width:100%}.step{width:100%;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -338,7 +382,7 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 
 <header class="nav">
   <div class="navin">
-    <nav class="nl" aria-label="Navigasi kiri"><a href="#menu">Menu</a><a href="#sate">Sate</a><a href="#servis">Servis</a></nav>
+    <nav class="nl" aria-label="Navigasi kiri"><a href="#menu">Menu</a><a href="#set">Set keluarga</a><a href="#bilik">Tempah bilik</a></nav>
     <button class="mbtn" type="button" id="mbtn" aria-expanded="false" aria-controls="mnav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <a class="logo" href="#top" aria-label="Kak Mah Sate 3, ke atas"><img src="images/logo-bulat.webp" alt="Logo Kak Mah Sate 3" width="360" height="360"></a>
     <nav class="nr" aria-label="Navigasi kanan"><a href="#lokasi">Lokasi</a><a href="#galeri">Galeri</a><a class="navwa" href="https://wa.me/601137476233" target="_blank" rel="noopener">WhatsApp</a></nav>
@@ -346,7 +390,9 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
   <nav class="mnav" id="mnav" aria-label="Menu navigasi" hidden>
     <a href="#menu"><b>Tengok menu &amp; order</b><span>Pilih makanan, hantar pesanan melalui WhatsApp</span></a>
     <a href="#sate"><b>Sate</b><span>Ayam, daging, kambing, wagyu, landak, arnab, rusa</span></a>
-    <a href="#servis"><b>Tempahan &amp; servis</b><span>Katering, book sate, gathering, trainee</span></a>
+    <a href="#bilik"><b>Tempahan bilik</b><span>Untuk majlis, gathering, trainee dan coaching</span></a>
+    <a href="#set"><b>Set hidangan keluarga</b><span>Set sate untuk makan beramai-ramai</span></a>
+    <a href="#servis"><b>Servis kami</b><span>Katering, book sate, gathering, trainee</span></a>
     <a href="#lokasi"><b>Lokasi &amp; waktu operasi</b><span>Lebuhraya Machang – Tanah Merah</span></a>
     <a href="#cara"><b>Cara order</b><span>3 langkah mudah</span></a>
     <a href="#galeri"><b>Galeri</b><span>Poster dan gambar Kak Mah Sate 3</span></a>
@@ -407,7 +453,7 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
       <div class="sv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34h36M9 34a15 15 0 0130 0M24 15v-4M20 11h8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M4 39h40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><h3>Katering / book sate</h3><p>Tempah sate dan makanan untuk kenduri, majlis dan acara anda.</p></div>
       <div class="sv"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 40c0-8 5-13 11-13s11 5 11 13M21 40c0-8 5-13 11-13s11 5 11 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><h3>Gathering syarikat / keluarga</h3><p>Makan beramai-ramai bersama rakan sekerja atau keluarga.</p></div>
     </div>
-    <div class="svcta"><a class="btn g xl" href="https://wa.me/601137476233?text=Assalamualaikum%2C%20saya%20nak%20buat%20tempahan%20%2F%20inquiry%20servis%20Kak%20Mah%20Sate%203." target="_blank" rel="noopener">Tempahan / inquiry: WhatsApp 011-3747 6233</a></div>
+    <div class="svcta"><a class="btn k xl" href="#bilik">Tempah bilik sekarang</a> <a class="btn g xl" href="https://wa.me/601137476233?text=Assalamualaikum%2C%20saya%20nak%20buat%20tempahan%20%2F%20inquiry%20servis%20Kak%20Mah%20Sate%203." target="_blank" rel="noopener">Tempahan / inquiry: WhatsApp 011-3747 6233</a></div>
   </div>
 </section>
 
@@ -429,12 +475,51 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 <main class="band" id="menu">
   <div class="wrap">
     <div class="menuhead">
-      <div><h2>Menu Kak Mah</h2><p>Tekan <b>Tambah</b> untuk masukkan dalam pesanan.</p></div>
+      <div><h2>Menu Kak Mah</h2><p>Pilih bahagian, tekan <b>Tambah</b>, kemudian ubah kuantiti dengan <b>−</b> dan <b>+</b>.</p></div>
       <div class="search"><input id="q" type="search" placeholder="Cari menu, contoh: tomyam" aria-label="Cari menu"></div>
     </div>
-    <nav class="cats" aria-label="Kategori menu"><div class="scroll" id="cats"></div></nav>
+    <nav class="tabs" aria-label="Bahagian menu"><div class="tabin" id="tabs" role="tablist"></div></nav>
+    <div class="subs" id="subs"></div>
     <div id="secs"></div>
     <p class="empty" id="empty">Tiada menu yang sepadan dengan carian anda.</p>
+    <section class="bilik" id="bilik" hidden>
+      <div class="bgrid">
+        <div class="binfo">
+          <h3>Tempahan bilik &amp; ruang</h3>
+          <p>Tempah tempat untuk majlis keluarga, gathering syarikat, sesi latihan atau coaching, dan biker gathering. Boleh tempah makanan sekali.</p>
+          <ul>
+            <li>Buka 4.00 petang – 12.00 malam, setiap hari kecuali Selasa</li>
+            <li>Tempahan disahkan oleh pihak Kak Mah melalui WhatsApp</li>
+            <li>Tempah awal untuk kumpulan besar</li>
+          </ul>
+          <img src="images/banner-servis-m.webp" alt="Servis Kak Mah Sate 3: biker gathering, trainee, katering dan gathering" loading="lazy">
+        </div>
+        <form class="bform" id="bform" novalidate>
+          <label class="f" for="bnama">Nama</label>
+          <input type="text" id="bnama" autocomplete="name" placeholder="Nama anda">
+          <div class="two">
+            <div><label class="f" for="btarikh">Tarikh</label><input type="date" id="btarikh"></div>
+            <div><label class="f" for="bmasa">Masa</label><input type="time" id="bmasa" value="19:00"></div>
+          </div>
+          <label class="f" for="bpax">Bilangan orang</label>
+          <input type="number" id="bpax" min="1" inputmode="numeric" placeholder="Contoh: 20">
+          <label class="f" for="bjenis">Jenis acara</label>
+          <select id="bjenis">
+            <option>Gathering keluarga</option><option>Gathering syarikat</option><option>Trainee / coaching / mesyuarat</option><option>Biker gathering</option><option>Majlis hari jadi</option><option>Lain-lain</option>
+          </select>
+          <label class="f">Makanan</label>
+          <div class="seg">
+            <label><input type="radio" name="bmakan" value="Nak tempah makanan sekali" checked><span>Tempah makanan sekali</span></label>
+            <label><input type="radio" name="bmakan" value="Tempat sahaja"><span>Tempat sahaja</span></label>
+            <label><input type="radio" name="bmakan" value="Belum pasti"><span>Belum pasti</span></label>
+          </div>
+          <label class="f" for="bnota">Catatan (pilihan)</label>
+          <textarea id="bnota" placeholder="Contoh: perlu projektor, set keluarga besar x2"></textarea>
+          <p class="err" id="berr" role="alert"></p>
+          <a class="btn g send" id="bsend" href="https://wa.me/601137476233" target="_blank" rel="noopener">Hantar tempahan melalui WhatsApp</a>
+        </form>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -469,7 +554,7 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
       <p class="halal">Dijamin Halal</p>
     </div>
     <div><h4>Navigasi</h4><ul><li><a href="#top">Utama</a></li><li><a href="#menu">Menu</a></li><li><a href="#istimewa">Istimewa</a></li><li><a href="#servis">Servis</a></li><li><a href="#galeri">Galeri</a></li></ul></div>
-    <div><h4>Menu</h4><ul><li><a href="#sate">Sate</a></li><li><a href="#nasi">Nasi goreng</a></li><li><a href="#mee">Mee &amp; bihun</a></li><li><a href="#minum">Minuman</a></li></ul></div>
+    <div><h4>Menu</h4><ul><li><a href="#sate">Sate</a></li><li><a href="#nasi">Nasi goreng</a></li><li><a href="#mee">Mee &amp; bihun</a></li><li><a href="#minum">Minuman</a></li><li><a href="#set">Set keluarga</a></li><li><a href="#bilik">Tempahan bilik</a></li></ul></div>
     <div><h4>Hubungi kami</h4><ul><li>Lebuhraya Machang – Tanah Merah, Kelantan</li><li>Media sosial: @kakmahsate3</li><li><a href="https://wa.me/601137476233" target="_blank" rel="noopener">WhatsApp 011-3747 6233</a></li></ul>
       <div class="fh"><b>Waktu operasi</b><span id="footHours"></span></div></div>
   </div>
@@ -579,6 +664,22 @@ const CATS=[
   D('I37','Jus Laici',3,4,'#ece6d6'),
   I('B03','Air KitKat',null,'hot','#6d2416',0,{img:'air-kitkat.webp'}),I('B04','Latte',null,'hot','#c08a5a',0,{img:'latte.webp'}),I('B05','Hazelnut Latte',null,'drink','#c9a27a',0,{img:'hazelnut-latte.webp'})]}
 ];
+/* ---------- susunan tab ---------- */
+{const mi=CATS.find(c=>c.id==='minum'),n=i=>+i.code.slice(1),by=f=>mi.items.filter(f);
+ const DR=[
+  {id:'minum',name:'Teh, Kopi & Sirap',sub:'Pilih panas atau sejuk. Pilihan bergaris tidak disediakan.',items:by(i=>i.code[0]==='I'&&n(i)<=20)},
+  {id:'minum2',name:'Minuman Lain',sub:'Pilih panas atau sejuk.',items:by(i=>i.code[0]==='I'&&n(i)>20&&n(i)<=30)},
+  {id:'jus',name:'Jus Buah',sub:'Pilih biasa atau sejuk.',items:by(i=>i.code[0]==='I'&&n(i)>30)},
+  {id:'special',name:'Minuman Special',sub:'Harga semasa, kami sahkan melalui WhatsApp.',items:by(i=>i.code[0]==='B')}];
+ CATS.splice(CATS.indexOf(mi),1,...DR);
+ CATS.push({id:'set',name:'Set Hidangan Keluarga',sub:'Set lengkap untuk makan beramai-ramai. Isi set boleh diubah, tanya kami melalui WhatsApp.',items:[
+  I('F01','Set Keluarga Kecil (2–3 orang)',35,'sate','#c46a26',0,{img:'sate-set.webp',desc:'20 cucuk sate campur (ayam & daging), nasi impit, timun, bawang, kuah kacang dan 3 gelas air sirap.'}),
+  I('F02','Set Keluarga Sederhana (4–5 orang)',65,'sate','#a8481a',0,{img:'sate-platter.webp',desc:'40 cucuk sate campur, nasi impit, 1 nasi goreng kampung, timun, bawang, kuah kacang dan 5 gelas air.'}),
+  I('F03','Set Keluarga Besar (8–10 orang)',130,'sate','#8a3a12',0,{img:'sate-landak.webp',desc:'80 cucuk sate campur, nasi impit, 2 nasi goreng, 1 tomyam campur, timun, bawang, kuah kacang dan 10 gelas air.'})]});
+ const G={sate:'sate',nasi:'panas',mee:'panas',ayam:'panas',daging:'panas',sup:'panas',sayur:'panas',telur:'panas',seafood:'panas',minum:'minum',minum2:'minum',jus:'minum',special:'minum',set:'set'};
+ const SN={nasi:'Nasi',mee:'Mee & Bihun',ayam:'Ayam',daging:'Daging',sup:'Sup & Tomyam',sayur:'Sayur',telur:'Telur',seafood:'Seafood',minum:'Teh & Kopi',minum2:'Lain-lain',jus:'Jus',special:'Special'};
+ CATS.forEach(c=>{c.grp=G[c.id];c.short=SN[c.id]||c.name});
+ const jus=CATS.find(c=>c.id==='jus');jus.items.forEach(i=>i.labels={Panas:'Biasa',Sejuk:'Sejuk'});}
 const ALL={};CATS.forEach(c=>c.items.forEach(i=>{i.cat=c.id;ALL[i.code]=i}));
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const rm=n=>'RM'+n.toFixed(2);
@@ -638,56 +739,107 @@ function art(i,opt){
  return `<svg viewBox="0 0 200 130" aria-hidden="true">${g}</svg>`;
 }
 
-/* ---------- render menu ---------- */
+/* ---------- render menu (tab) ---------- */
+const TABS=[{id:'sate',name:'Sate'},{id:'panas',name:'Masakan Panas'},{id:'minum',name:'Minuman'},{id:'set',name:'Set Keluarga'},{id:'bilik',name:'Tempahan Bilik'}];
+let tab='sate',sub={panas:'nasi',minum:'minum'},q='';
 const priceOf=(i,o)=>i.temp?i.temp[o]:i.price;
+const lbl=(i,t)=>i.labels?i.labels[t]:t;
+const defOpt=i=>i.temp?(i.temp.Sejuk!=null?'Sejuk':'Panas'):i.nood?'Mee':null;
+const keyOf=(i,o)=>i.code+(o?'|'+o:'');
 function card(i){
- let chips='',opt=null;
- if(i.temp){opt=i.temp.Sejuk!=null?'Sejuk':'Panas';chips='<div class="chips">'+['Panas','Sejuk'].map(t=>`<label><input type="radio" name="o-${i.code}" value="${t}" ${i.temp[t]==null?'disabled':''} ${t===opt?'checked':''}><span>${t}${i.temp[t]!=null?' '+rm(i.temp[t]):''}</span></label>`).join('')+'</div>'}
- if(i.nood){opt='Mee';chips='<div class="chips">'+NOOD.map((n,k)=>`<label><input type="radio" name="o-${i.code}" value="${n}" ${k?'':'checked'}><span>${n}</span></label>`).join('')+'</div>'}
+ let chips='',opt=defOpt(i);
+ if(i.temp)chips='<div class="chips">'+['Panas','Sejuk'].map(t=>`<label><input type="radio" name="o-${i.code}" value="${t}" ${i.temp[t]==null||i.off?'disabled':''} ${t===opt?'checked':''}><span>${lbl(i,t)}${i.temp[t]!=null?' '+rm(i.temp[t]):''}</span></label>`).join('')+'</div>';
+ if(i.nood)chips='<div class="chips">'+NOOD.map((n,k)=>`<label><input type="radio" name="o-${i.code}" value="${n}" ${k?'':'checked'} ${i.off?'disabled':''}><span>${n}</span></label>`).join('')+'</div>';
  const p=priceOf(i,opt);
  const ptxt=p==null?'<span class="price"><small>Harga semasa</small></span>':`<span class="price">${rm(p)}${i.unit?' <small>/ cucuk</small>':''}</span>`;
  const nm=i.nood?'Mee/Bihun/Kuey Teow/Maggi '+i.name:i.name;
- return `<article class="card" data-code="${i.code}" data-s="${esc((nm+' '+i.code).toLowerCase())}"><span class="badge" id="b-${i.code}"></span><div class="pic">${i.img?`<img src="images/${i.img}" alt="${esc(nm)}" loading="lazy">`:art(i)}</div><div class="cb"><span class="code">${i.code}</span><h4>${esc(nm)}</h4>${chips}<div class="row">${ptxt}<button class="add" type="button" data-add="${i.code}">${i.unit?'Tambah 10':'Tambah'}</button></div></div></article>`;
+ return `<article class="card${i.off?' off':''}" data-code="${i.code}" data-s="${esc((nm+' '+i.code).toLowerCase())}"><span class="badge" id="b-${i.code}"></span>${i.off?'<span class="habis">Habis</span>':''}<div class="pic">${i.img?`<img src="images/${i.img}" alt="${esc(nm)}" loading="lazy">`:art(i)}</div><div class="cb"><span class="code">${i.code}</span><h4>${esc(nm)}</h4>${i.desc?`<p class="desc">${esc(i.desc)}</p>`:''}${chips}<div class="row">${ptxt}<div class="ctl" data-ctl="${i.code}"></div></div></div></article>`;
 }
-const secs=document.getElementById('secs'),catsEl=document.getElementById('cats');
-secs.innerHTML=CATS.map(c=>`<section class="sec" id="${c.id}"><h3 class="t">${esc(c.name)}${c.id==='sate'?'<span class="pill">Signature Kak Mah</span>':''}</h3>${c.sub?`<p class="sub">${esc(c.sub)}</p>`:'<p class="sub"></p>'}<div class="grid">${c.items.map(card).join('')}</div></section>`).join('');
-catsEl.innerHTML=CATS.map(c=>`<a href="#${c.id}" data-c="${c.id}">${esc(c.id==='mee'?'Mee & Bihun':c.id==='sate'?'Sate':c.name)}</a>`).join('');
-
-/* kategori aktif */
-const links=[...catsEl.querySelectorAll('a')];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.dataset.c===e.target.id));const a=links.find(a=>a.dataset.c===e.target.id);if(a)catsEl.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}})},{rootMargin:'-140px 0px -60% 0px'});
-document.querySelectorAll('.sec').forEach(s=>io.observe(s));
-
-/* carian */
-document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let any=0;
- document.querySelectorAll('.sec').forEach(s=>{let n=0;s.querySelectorAll('.card').forEach(c=>{const ok=!q||c.dataset.s.includes(q);c.style.display=ok?'':'none';if(ok)n++});s.style.display=n?'':'none';any+=n});
- document.getElementById('empty').style.display=any?'none':'block'});
+function ctlHtml(i,qty){
+ if(i.off)return '<span class="offtx">Tiada hari ini</span>';
+ if(!qty)return `<button class="add" type="button" data-add="${i.code}">${i.unit?'Tambah 10':'Tambah'}</button>`;
+ return `<div class="step"><button type="button" data-dec="${i.code}" aria-label="Kurang ${esc(i.name)}">−</button><span aria-live="polite">${qty}</span><button type="button" data-inc="${i.code}" aria-label="Tambah ${esc(i.name)}">+</button></div>`;
+}
+const secs=document.getElementById('secs'),tabsEl=document.getElementById('tabs'),subsEl=document.getElementById('subs'),bilikEl=document.getElementById('bilik');
+function renderMenu(){
+ secs.innerHTML=CATS.map(c=>`<section class="sec" data-id="${c.id}" data-grp="${c.grp}"><h3 class="t">${esc(c.name)}${c.id==='sate'?'<span class="pill">Signature Kak Mah</span>':''}</h3>${c.sub?`<p class="sub">${esc(c.sub)}</p>`:''}<div class="grid">${c.items.map(card).join('')}</div></section>`).join('');
+ view();update();
+}
+tabsEl.innerHTML=TABS.map(t=>`<button type="button" role="tab" data-tab="${t.id}">${t.name}</button>`).join('');
+function view(){
+ tabsEl.querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===tab&&!q;b.setAttribute('aria-selected',on?'true':'false')});
+ const subCats=CATS.filter(c=>c.grp===tab);
+ subsEl.innerHTML=!q&&subCats.length>1?subCats.map(c=>`<button type="button" data-sub="${c.id}" aria-pressed="${sub[tab]===c.id}">${esc(c.short)}</button>`).join(''):'';
+ let any=0;
+ secs.querySelectorAll('.sec').forEach(s=>{
+  const c=CATS.find(x=>x.id===s.dataset.id);let show;
+  if(q){let n=0;s.querySelectorAll('.card').forEach(el=>{const ok=el.dataset.s.includes(q);el.style.display=ok?'':'none';if(ok)n++});show=n>0;any+=n}
+  else{s.querySelectorAll('.card').forEach(el=>el.style.display='');show=c.grp===tab&&(subCats.length<2||sub[tab]===c.id);if(show)any++}
+  s.hidden=!show});
+ bilikEl.hidden=!!q||tab!=='bilik';
+ document.getElementById('empty').style.display=q&&!any?'block':'none';
+}
+function goTab(t,s,scroll){tab=t;if(s)sub[t]=s;q='';document.getElementById('q').value='';view();
+ if(scroll!==false){const m=document.getElementById('menu');if(m.getBoundingClientRect().top<0||scroll)m.scrollIntoView({behavior:'smooth'})}}
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)goTab(b.dataset.tab,null,false)});
+subsEl.addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(b){sub[tab]=b.dataset.sub;view()}});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();view()});
+/* pautan ke bahagian menu */
+const JUMP={sate:['sate'],nasi:['panas','nasi'],mee:['panas','mee'],minum:['minum','minum'],set:['set'],bilik:['bilik']};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(JUMP[id]){e.preventDefault();goTab(JUMP[id][0],JUMP[id][1],true)}});
+if(JUMP[location.hash.slice(1)]){const j=JUMP[location.hash.slice(1)];tab=j[0];if(j[1])sub[j[0]]=j[1]}
 
 /* ---------- troli ---------- */
 let cart={};try{cart=JSON.parse(localStorage.getItem('kakmah-cart')||'{}')||{}}catch(e){cart={}}
 for(const k in cart){if(!ALL[cart[k].code])delete cart[k]}
 const save=()=>{try{localStorage.setItem('kakmah-cart',JSON.stringify(cart))}catch(e){}};
 function selOpt(code){const el=document.querySelector(`input[name="o-${code}"]:checked`);return el?el.value:null}
-secs.addEventListener('change',e=>{const inp=e.target;if(!inp.name||!inp.name.startsWith('o-'))return;const i=ALL[inp.name.slice(2)];if(i.temp){const pr=inp.closest('.card').querySelector('.price');pr.textContent=rm(i.temp[inp.value])}});
-secs.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const i=ALL[b.dataset.add],o=selOpt(i.code),key=i.code+(o?'|'+o:'');
- cart[key]=cart[key]||{code:i.code,opt:o,qty:0};cart[key].qty+=i.step||1;save();update();
- b.textContent='✓ Ditambah';setTimeout(()=>{b.textContent=i.unit?'Tambah 10':'Tambah'},900)});
-function lineInfo(l){const i=ALL[l.code],p=priceOf(i,l.opt);let nm=fullName(i,l.opt);if(i.temp)nm+=' ('+l.opt+')';return{i,p,nm}}
+secs.addEventListener('change',e=>{const inp=e.target;if(!inp.name||!inp.name.startsWith('o-'))return;const i=ALL[inp.name.slice(2)];if(i.temp){const pr=inp.closest('.card').querySelector('.price');pr.textContent=rm(i.temp[inp.value])}update()});
+function bump(code,dir){const i=ALL[code];if(i.off)return;const o=selOpt(code),k=keyOf(i,o),st=i.step||1;
+ cart[k]=cart[k]||{code,opt:o,qty:0};cart[k].qty+=dir*st;if(cart[k].qty<=0)delete cart[k];save();update()}
+secs.addEventListener('click',e=>{const b=e.target.closest('[data-add],[data-inc],[data-dec]');if(!b)return;
+ if(b.dataset.add){bump(b.dataset.add,1);const s=document.querySelector(`[data-ctl="${b.dataset.add}"] [data-inc]`);if(s)s.focus()}
+ else if(b.dataset.inc)bump(b.dataset.inc,1);else{const c=b.dataset.dec;bump(c,-1);if(!document.querySelector(`[data-ctl="${c}"] [data-dec]`)){const a=document.querySelector(`[data-ctl="${c}"] [data-add]`);if(a)a.focus()}}});
+function lineInfo(l){const i=ALL[l.code],p=priceOf(i,l.opt);let nm=fullName(i,l.opt);if(i.temp)nm+=' ('+lbl(i,l.opt)+')';return{i,p,nm}}
 function totals(){let n=0,t=0,tba=0;for(const k in cart){const l=cart[k],{i,p}=lineInfo(l);n+=i.unit?1:l.qty;if(p==null)tba++;else t+=p*l.qty}return{n,t,tba}}
 function update(){
  const {n,t,tba}=totals();
  document.getElementById('bar').classList.toggle('on',n>0);document.body.classList.toggle('hascart',n>0);
  document.getElementById('barTxt').textContent=`${n} item · ${rm(t)}${tba?' +':''}`;
  const per={};for(const k in cart){const l=cart[k];per[l.code]=(per[l.code]||0)+l.qty}
- document.querySelectorAll('.badge').forEach(b=>{const c=b.id.slice(2),q=per[c]||0;b.classList.toggle('on',q>0);b.textContent=q?(ALL[c].unit?q+' cucuk':'×'+q):''});
+ document.querySelectorAll('.badge').forEach(b=>{const c=b.id.slice(2),i=ALL[c],q2=per[c]||0,multi=i&&(i.temp||i.nood);b.classList.toggle('on',q2>0&&(multi||i.unit));b.textContent=q2?(i.unit?q2+' cucuk dalam troli':'×'+q2+' dalam troli'):''});
+ document.querySelectorAll('[data-ctl]').forEach(el=>{const i=ALL[el.dataset.ctl],o=selOpt(i.code),l=cart[keyOf(i,o)];el.innerHTML=ctlHtml(i,l?l.qty:0)});
  const L=document.getElementById('lines');
  const keys=Object.keys(cart);
  L.innerHTML=keys.length?keys.map(k=>{const l=cart[k],{i,p,nm}=lineInfo(l);return `<div class="li"><div><div class="n">${esc(nm)}</div><div class="o">${i.code} · ${p==null?'harga semasa':rm(p)+(i.unit?' / cucuk':'')}</div></div><div class="s">${p==null?'—':rm(p*l.qty)}</div><div class="qty"><button type="button" data-d="${esc(k)}" aria-label="Kurang">−</button><span>${l.qty}${i.unit?' cucuk':''}</span><button type="button" data-i="${esc(k)}" aria-label="Tambah">+</button></div></div>`}).join(''):'<p class="emptycart">Belum ada menu dipilih. Tutup panel ini dan tekan Tambah pada menu.</p>';
  document.getElementById('sum').innerHTML=keys.length?`<div class="tot"><span>Jumlah</span><span>${rm(t)}</span></div><p class="note">${tba?'Ada item harga semasa; jumlah akhir akan disahkan melalui WhatsApp. ':''}Caj penghantaran (jika ada) akan dimaklumkan.</p>`:'';
- buildLink();
+ if(typeof buildLink==='function')buildLink();
 }
 document.getElementById('lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.d||b.dataset.i,l=cart[k];if(!l)return;const st=ALL[l.code].step||1;l.qty+=b.dataset.i?st:-st;if(l.qty<=0)delete cart[k];save();update()});
 document.getElementById('clear').addEventListener('click',()=>{cart={};save();update()});
+
+/* ---------- status ON/OFF & harga dari Google Sheet ---------- */
+const SHEET_ID='1NceZyFzugjUsxOAP5e-vpyz5hTYFlTFvsUE-IXlYgEg';
+function parseCSV(t){const r=[];let row=[],f='',qt=false;for(let k=0;k<t.length;k++){const ch=t[k];
+ if(qt){if(ch==='"'){if(t[k+1]==='"'){f+='"';k++}else qt=false}else f+=ch}
+ else if(ch==='"')qt=true;else if(ch===','){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[k+1]==='\n')k++;row.push(f);r.push(row);row=[];f=''}else f+=ch}
+ if(f||row.length){row.push(f);r.push(row)}return r}
+const num=v=>{v=String(v||'').trim().replace(/^RM\s*/i,'').replace(',','.');if(!v)return undefined;if(/^(semasa|tba|-)$/i.test(v))return null;const x=parseFloat(v);return isFinite(x)?x:undefined};
+function applySheet(rows){
+ const h=rows[0].map(x=>x.toLowerCase());const ci=k=>h.findIndex(x=>x.includes(k));
+ const cK=ci('kod'),cS=ci('status'),cP=ci('panas')>=0?ci('panas'):ci('harga'),cJ=ci('sejuk');if(cK<0)return;
+ let removed=[];
+ rows.slice(1).forEach(r=>{const i=ALL[(r[cK]||'').trim().toUpperCase()];if(!i)return;
+  const st=(r[cS]||'').trim();i.off=/^(off|habis|tiada|tak ada|x|no|0|false)$/i.test(st);
+  const p=num(r[cP]),s=cJ>=0?num(r[cJ]):undefined;
+  if(i.temp){if(p!==undefined||s!==undefined){i.temp.Panas=p===undefined?null:p;i.temp.Sejuk=s===undefined?null:s}}
+  else if(p!==undefined)i.price=p;});
+ for(const k in cart){const i=ALL[cart[k].code];if(i.off||(i.temp&&i.temp[cart[k].opt]==null)){removed.push(fullName(i,cart[k].opt));delete cart[k]}}
+ if(removed.length){save();toast('Dikeluarkan dari troli (tiada hari ini): '+removed.join(', '))}
+ renderMenu();
+}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),6000)}
+fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&_=${Date.now()}`).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>applySheet(parseCSV(t))).catch(()=>{});
 
 /* drawer */
 const dr=document.getElementById('drawer'),ov=document.getElementById('ov');
@@ -727,7 +879,7 @@ const HOURS=[{v:'4.00 petang – 12.00 malam',n:'Setiap hari kecuali Selasa'}];
 document.getElementById('hoursTxt').innerHTML=HOURS.map(h=>`${esc(h.v)}, ${esc(h.n)}`).join('<br>');
 document.getElementById('footHours').innerHTML=HOURS.map(h=>`<span>${esc(h.v)}</span><span>${esc(h.n)}</span>`).join('');
 const cnt=id=>CATS.filter(c=>id(c)).reduce((s,c)=>s+c.items.length,0);
-document.getElementById('snum').innerHTML=[['Jenis sate',cnt(c=>c.id==='sate')],['Masakan panas',cnt(c=>c.id!=='sate'&&c.id!=='minum')],['Minuman',cnt(c=>c.id==='minum')]].map(([l,n])=>`<div><small>${l}</small><b>${n}</b><small>menu</small></div>`).join('');
+document.getElementById('snum').innerHTML=[['Jenis sate',cnt(c=>c.grp==='sate')],['Masakan panas',cnt(c=>c.grp==='panas')],['Minuman',cnt(c=>c.grp==='minum')]].map(([l,n])=>`<div><small>${l}</small><b>${n}</b><small>menu</small></div>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
 /* carousel */
 const sl=document.getElementById('slides'),dotsEl=document.getElementById('dots'),N=sl.children.length;
@@ -751,6 +903,19 @@ mb.addEventListener('click',()=>mset(mn.hidden));
 mn.addEventListener('click',e=>{if(e.target.closest('a'))mset(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')mset(false)});
 document.addEventListener('click',e=>{if(!mn.hidden&&!e.target.closest('.nav'))mset(false)});
+/* ---------- tempahan bilik ---------- */
+{const bf=document.getElementById('bform'),bs=document.getElementById('bsend'),be=document.getElementById('berr'),g=id=>document.getElementById(id).value.trim();
+ const td=new Date(),pad=n=>String(n).padStart(2,'0');document.getElementById('btarikh').min=`${td.getFullYear()}-${pad(td.getMonth()+1)}-${pad(td.getDate())}`;
+ const fmt=d=>{if(!d)return '';const x=new Date(d+'T00:00');return x.toLocaleDateString('ms-MY',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+ const msg=()=>`*TEMPAHAN BILIK / RUANG - Kak Mah Sate 3*\n\nNama: ${g('bnama')}\nTarikh: ${fmt(g('btarikh'))}\nMasa: ${g('bmasa')}\nBilangan orang: ${g('bpax')}\nJenis acara: ${g('bjenis')}\nMakanan: ${bf.querySelector('input[name=bmakan]:checked').value}\n${g('bnota')?'Catatan: '+g('bnota')+'\n':''}\nMohon pengesahan. Terima kasih!`;
+ const link=()=>{bs.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg())}`};
+ const tue=()=>{const d=g('btarikh');return d&&new Date(d+'T00:00').getDay()===2};
+ bf.addEventListener('input',()=>{be.textContent=tue()?'Kedai tutup pada hari Selasa. Sila pilih tarikh lain.':'';link()});
+ bf.addEventListener('submit',e=>e.preventDefault());
+ bs.addEventListener('click',e=>{let m='';if(!g('bnama'))m='Sila isi nama anda.';else if(!g('btarikh'))m='Sila pilih tarikh.';else if(tue())m='Kedai tutup pada hari Selasa. Sila pilih tarikh lain.';else if(!(+g('bpax')>0))m='Sila isi bilangan orang.';
+  if(m){e.preventDefault();be.textContent=m;return}link()});
+ link();}
+renderMenu();
 update();
 }
 </script>
