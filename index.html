@@ -681,6 +681,9 @@ const CATS=[
  CATS.forEach(c=>{c.grp=G[c.id];c.short=SN[c.id]||c.name});
  const jus=CATS.find(c=>c.id==='jus');jus.items.forEach(i=>i.labels={Panas:'Biasa',Sejuk:'Sejuk'});}
 const ALL={};CATS.forEach(c=>c.items.forEach(i=>{i.cat=c.id;ALL[i.code]=i}));
+/* gambar AI (ChatGPT) */
+{const AI={"S04": "ai-sate-itik", "S07": "ai-sate-arnab", "S08": "ai-sate-rusa", "M01": "ai-nasi-putih", "M02": "ai-ng-biasa", "M03": "ai-ng-cina", "M04": "ai-ng-kampung", "M05": "ai-ng-pattaya", "M06": "ai-ng-paprik", "M07": "ai-ng-daging-merah", "M08": "ai-ng-ayam-kunyit", "M10": "ai-ng-udang", "M11": "ai-ng-sotong", "M12": "ai-ng-gunung-berapi", "M13": "ai-ng-kerabu", "M14": "ai-ng-usa"};for(const k in AI)if(ALL[k])ALL[k].img=AI[k]+'.webp';}
+
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const rm=n=>'RM'+n.toFixed(2);
 const fullName=(i,o)=>i.nood?`${o||'Mee'} ${i.name}`:i.name;
