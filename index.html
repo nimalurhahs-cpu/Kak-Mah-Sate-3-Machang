@@ -367,6 +367,24 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:80;background:#22160f;color:#fff;padding:12px 18px;border-radius:14px;max-width:min(520px,92vw);box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700;font-size:15px}
 @media(max-width:860px){.bgrid{grid-template-columns:1fr}.binfo{order:2}}
 @media(max-width:600px){.tabin button{font-size:15px;padding:0 14px;min-height:44px}.step button{width:34px;height:34px}.step span{min-width:36px;font-size:15px}.ctl{width:100%}.ctl .add{width:100%}.step{width:100%;justify-content:space-between}}
+/* galeri slideshow + sosial */
+.gcar{position:relative}
+.gtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}
+.gtrack::-webkit-scrollbar{display:none}
+.gs{flex:0 0 calc((100% - 28px)/3);margin:0;scroll-snap-align:start;min-width:0}
+.gs img{width:100%;height:clamp(220px,26vw,340px);object-fit:cover;border-radius:16px;display:block}
+.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(20,10,5,.6);color:#fff;font-size:30px;line-height:1;cursor:pointer;z-index:2}
+.gbtn:hover{background:rgba(20,10,5,.85)}.gprev{left:10px}.gnext{right:10px}
+.gdots{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.gdots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .2s}
+.gdots button[aria-current=true]{width:28px;background:var(--red)}
+.ig a{color:var(--red);font-weight:800}
+.soc{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.soc a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:#2a1a11;border:1px solid #4a3020;color:#fff!important;font-weight:800;font-size:14px}
+.soc a:hover{background:var(--red);border-color:var(--red)}
+.soc svg{width:20px;height:20px}
+@media(max-width:860px){.gs{flex-basis:calc((100% - 14px)/2)}}
+@media(max-width:600px){.gs{flex-basis:86%}.gs img{height:260px}.gbtn{width:40px;height:40px;font-size:24px}}
 </style>
 </head>
 <body>
@@ -539,22 +557,27 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 <section class="galeri band" id="galeri">
   <div class="wrap">
     <h2>Galeri <span>Kak Mah Sate 3</span></h2>
-    <div class="glr">
-      <img src="images/galeri-01.webp" alt="Ruang makan luar Kak Mah Sate 3 penuh dengan pelanggan pada waktu malam" width="900" height="506" loading="lazy">
-      <img src="images/galeri-02.webp" alt="Depan Restoran Kak Mah Sate 3 dengan papan tanda hijau dan pelanggan makan di luar" width="900" height="675" loading="lazy">
-      <img src="images/galeri-03.webp" alt="Majlis jamuan dalam bilik makan tertutup Kak Mah Sate 3" width="900" height="508" loading="lazy">
-      <img src="images/galeri-04.webp" alt="Keluarga makan bersama di ruang dalam berhawa dingin dengan mural Kak Mah Sate 3" width="810" height="1080" loading="lazy">
-      <img src="images/galeri-05.webp" alt="Restoran Kak Mah Sate 3 waktu senja dengan pelanggan di meja luar" width="900" height="675" loading="lazy">
-      <img src="images/galeri-06.webp" alt="Pelanggan bergambar di depan mural gerai Kak Mah Sate 3" width="809" height="1080" loading="lazy">
-      <img src="images/galeri-07.webp" alt="Tetamu bergambar di depan mural gerai sate Kak Mah Sate 3" width="900" height="1200" loading="lazy">
-      <img src="images/galeri-08.webp" alt="Kumpulan pelanggan makan di meja panjang Kak Mah Sate 3 pada waktu malam" width="900" height="506" loading="lazy">
-      <img src="images/galeri-09.webp" alt="Kak Mah Sate Tiga, finalis Anugerah Ikon Usahawan Industri Makanan dan Minuman" width="900" height="514" loading="lazy">
-      <img src="images/galeri-10.webp" alt="Gathering kumpulan di depan mural Kak Mah Sate 3" width="900" height="675" loading="lazy">
-      <img src="images/galeri-11.webp" alt="Ruang makan dalam Kak Mah Sate 3 penuh dengan keluarga" width="900" height="506" loading="lazy">
-      <img src="images/galeri-12.webp" alt="Biker gathering dengan superbike di depan Restoran Kak Mah Sate 3" width="900" height="675" loading="lazy">
-      <img src="images/galeri-13.webp" alt="Ramai pelanggan makan di ruang terbuka Kak Mah Sate 3 pada waktu malam" width="900" height="506" loading="lazy">
+    <div class="gcar">
+      <div class="gtrack" id="gtrack" tabindex="0" aria-roledescription="carousel" aria-label="Galeri foto, leret ke kiri atau kanan">
+        <figure class="gs"><img src="images/galeri-01.webp" alt="Ruang makan luar Kak Mah Sate 3 penuh dengan pelanggan pada waktu malam" width="900" height="506" loading="lazy"></figure>
+        <figure class="gs"><img src="images/galeri-02.webp" alt="Depan Restoran Kak Mah Sate 3 dengan papan tanda hijau dan pelanggan makan di luar" width="900" height="675" loading="lazy"></figure>
+        <figure class="gs"><img src="images/galeri-03.webp" alt="Majlis jamuan dalam bilik makan tertutup Kak Mah Sate 3" width="900" height="508" loading="lazy"></figure>
+        <figure class="gs"><img src="images/galeri-04.webp" alt="Keluarga makan bersama di ruang dalam berhawa dingin dengan mural Kak Mah Sate 3" width="810" height="1080" loading="lazy"></figure>
+        <figure class="gs"><img src="images/galeri-05.webp" alt="Restoran Kak Mah Sate 3 waktu senja dengan pelanggan di meja luar" width="900" height="675" loading="lazy"></figure>
+        <figure class="gs"><img src="images/galeri-06.webp" alt="Pelanggan bergambar di depan mural gerai Kak Mah Sate 3" width="809" height="1080" loading="lazy"></figure>
+        <figure class="gs"><img src="images/galeri-07.webp" alt="Tetamu bergambar di depan mural gerai sate Kak Mah Sate 3" width="900" height="1200" loading="lazy"></figure>
+        <figure class="gs"><img src="images/galeri-08.webp" alt="Kumpulan pelanggan makan di meja panjang Kak Mah Sate 3 pada waktu malam" width="900" height="506" loading="lazy"></figure>
+        <figure class="gs"><img src="images/galeri-09.webp" alt="Kak Mah Sate Tiga, finalis Anugerah Ikon Usahawan Industri Makanan dan Minuman" width="900" height="514" loading="lazy"></figure>
+        <figure class="gs"><img src="images/galeri-10.webp" alt="Gathering kumpulan di depan mural Kak Mah Sate 3" width="900" height="675" loading="lazy"></figure>
+        <figure class="gs"><img src="images/galeri-11.webp" alt="Ruang makan dalam Kak Mah Sate 3 penuh dengan keluarga" width="900" height="506" loading="lazy"></figure>
+        <figure class="gs"><img src="images/galeri-12.webp" alt="Biker gathering dengan superbike di depan Restoran Kak Mah Sate 3" width="900" height="675" loading="lazy"></figure>
+        <figure class="gs"><img src="images/galeri-13.webp" alt="Ramai pelanggan makan di ruang terbuka Kak Mah Sate 3 pada waktu malam" width="900" height="506" loading="lazy"></figure>
+      </div>
+      <button class="gbtn gprev" type="button" id="gprev" aria-label="Foto sebelum">‹</button>
+      <button class="gbtn gnext" type="button" id="gnext" aria-label="Foto seterusnya">›</button>
     </div>
-    <p class="ig">Ikuti kami: <b>@kakmahsate3</b></p>
+    <div class="gdots" id="gdots"></div>
+    <p class="ig">Ikuti kami untuk gambar & promosi terkini: <a href="https://www.facebook.com/satekelantan" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/kakmahsate3/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@kakmahsate3" target="_blank" rel="noopener">TikTok @kakmahsate3</a></p>
   </div>
 </section>
 <footer class="foot band">
@@ -563,10 +586,15 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
       <img class="flogo" src="images/logo.webp" alt="Logo KakMahSatay3, Since 1995, Beyond Flavourful Taste" loading="lazy">
       <p>Sate bakar arang dan masakan panas sejak 1995. Lebuhraya Machang – Tanah Merah, Kelantan.</p>
       <p class="halal">Dijamin Halal</p>
+      <div class="soc">
+        <a href="https://www.facebook.com/satekelantan" target="_blank" rel="noopener" aria-label="Facebook Kak Mah Sate 3 Machang"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z"/></svg><span>Facebook</span></a>
+        <a href="https://www.instagram.com/kakmahsate3/" target="_blank" rel="noopener" aria-label="Instagram @kakmahsate3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.1c2.6 0 2.9 0 3.9.1 2.6.1 3.8 1.4 3.9 3.9.1 1 .1 1.3.1 3.9s0 2.9-.1 3.9c-.1 2.5-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.9.1s-2.9 0-3.9-.1c-2.6-.1-3.8-1.4-3.9-3.9C4.1 14.9 4.1 14.6 4.1 12s0-2.9.1-3.9C4.3 5.6 5.5 4.3 8.1 4.2c1-.1 1.3-.1 3.9-.1zM12 2.4c-2.6 0-3 0-4 .1C4.5 2.6 2.6 4.5 2.5 8c-.1 1-.1 1.4-.1 4s0 3 .1 4c.1 3.5 2 5.4 5.5 5.5 1 .1 1.4.1 4 .1s3 0 4-.1c3.5-.1 5.4-2 5.5-5.5.1-1 .1-1.4.1-4s0-3-.1-4c-.1-3.5-2-5.4-5.5-5.5-1-.1-1.4-.1-4-.1z"/></svg><span>Instagram</span></a>
+        <a href="https://www.tiktok.com/@kakmahsate3" target="_blank" rel="noopener" aria-label="TikTok @kakmahsate3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg><span>TikTok</span></a>
+      </div>
     </div>
     <div><h4>Navigasi</h4><ul><li><a href="#top">Utama</a></li><li><a href="#menu">Menu</a></li><li><a href="#istimewa">Istimewa</a></li><li><a href="#servis">Servis</a></li><li><a href="#galeri">Galeri</a></li></ul></div>
     <div><h4>Menu</h4><ul><li><a href="#sate">Sate</a></li><li><a href="#nasi">Nasi goreng</a></li><li><a href="#mee">Mee &amp; bihun</a></li><li><a href="#minum">Minuman</a></li><li><a href="#set">Set hidangan</a></li><li><a href="#bilik">Tempahan bilik</a></li></ul></div>
-    <div><h4>Hubungi kami</h4><ul><li>No. 2, Kampung Hutan Kweng, Jln Lebuhraya Tanah Merah, Machang, Kelantan</li><li>Media sosial: @kakmahsate3</li><li><a href="https://wa.me/601137476233" target="_blank" rel="noopener">WhatsApp 011-3747 6233</a></li></ul>
+    <div><h4>Hubungi kami</h4><ul><li>No. 2, Kampung Hutan Kweng, Jln Lebuhraya Tanah Merah, Machang, Kelantan</li><li><a href="https://wa.me/601137476233" target="_blank" rel="noopener">WhatsApp 011-3747 6233</a></li></ul>
       <div class="fh"><b>Waktu operasi</b><span id="footHours"></span></div></div>
   </div>
   <div class="wrap fcopy">© <span id="yr">2026</span> Kak Mah Sate 3 Food Industries</div>
@@ -848,6 +876,24 @@ document.addEventListener('click',e=>{if(!mn.hidden&&!e.target.closest('.nav'))m
  bs.addEventListener('click',e=>{let m='';if(!g('bnama'))m='Sila isi nama anda.';else if(!g('btarikh'))m='Sila pilih tarikh.';else if(tue())m='Kedai tutup pada hari Selasa. Sila pilih tarikh lain.';else if(!(+g('bpax')>0))m='Sila isi bilangan orang.';
   if(m){e.preventDefault();be.textContent=m;return}link()});
  link();}
+/* galeri slideshow */
+{const t=document.getElementById('gtrack'),d=document.getElementById('gdots'),s=[...t.children];
+ const per=()=>Math.max(1,Math.round(t.clientWidth/s[0].getBoundingClientRect().width));
+ const pages=()=>Math.max(1,s.length-per()+1);
+ const drawDots=()=>{d.innerHTML=[...Array(pages())].map((_,k)=>`<button type="button" aria-label="Foto ${k+1}" data-k="${k}"></button>`).join('');mark()};
+ const cur=()=>Math.round(t.scrollLeft/(s[0].getBoundingClientRect().width+14));
+ const mark=()=>{const k=cur();d.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===k?'true':'false'))};
+ const go=k=>{const n=pages();k=(k+n)%n;t.scrollTo({left:s[k].offsetLeft-s[0].offsetLeft})};
+ document.getElementById('gprev').addEventListener('click',()=>{go(cur()-1);hold()});
+ document.getElementById('gnext').addEventListener('click',()=>{go(cur()+1);hold()});
+ d.addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(+b.dataset.k);hold()}});
+ t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur()+1);hold()}if(e.key==='ArrowLeft'){go(cur()-1);hold()}});
+ t.addEventListener('scroll',mark,{passive:true});
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let tm=null;
+ const play=()=>{if(!still){clearInterval(tm);tm=setInterval(()=>go(cur()+1),4500)}};
+ const hold=()=>{clearInterval(tm);setTimeout(play,10000)};
+ t.addEventListener('pointerdown',hold);t.addEventListener('touchstart',hold,{passive:true});
+ new ResizeObserver(drawDots).observe(t);drawDots();play();}
 renderMenu();
 update();
 }
