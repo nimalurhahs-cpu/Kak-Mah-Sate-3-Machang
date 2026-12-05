@@ -271,13 +271,13 @@ body.hascart .sticker{display:none}
 .info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:18px 0 24px;font-size:17px}
 .info dt{color:var(--kunyit);font-weight:800}.info dd{margin:0;color:#ffe3dd}
 .galeri h2{font-size:clamp(30px,4vw,44px);margin-bottom:20px}.galeri h2 span{color:var(--red)}
-.glr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.glr img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
+.glr{columns:3 260px;column-gap:14px}
+.glr img{width:100%;height:auto;border-radius:16px;display:block;margin:0 0 14px;break-inside:avoid}
 .ig{margin:16px 0 0;color:var(--mute)}
 .flogo{width:150px;height:auto;background:#fff;border-radius:16px;padding:8px;margin-bottom:10px}
 .fh span{display:block}
 @media(max-width:860px){.svg4{grid-template-columns:repeat(2,minmax(0,1fr))}.exart img{margin:0}}
-@media(max-width:600px){.svg4,.glr{grid-template-columns:1fr}.info{grid-template-columns:1fr;gap:2px}.info dd{margin-bottom:8px}}.pic{position:relative;overflow:hidden}.pic img{position:absolute;inset:0}
+@media(max-width:600px){.glr{columns:2 140px;column-gap:10px}.glr img{margin-bottom:10px;border-radius:12px}.svg4{grid-template-columns:1fr}.info{grid-template-columns:1fr;gap:2px}.info dd{margin-bottom:8px}}.pic{position:relative;overflow:hidden}.pic img{position:absolute;inset:0}
 .exbox{min-height:150px}
 .extx{flex:1 1 auto}
 .exart img{height:auto}.exbox{min-height:0}
@@ -540,9 +540,19 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
   <div class="wrap">
     <h2>Galeri <span>Kak Mah Sate 3</span></h2>
     <div class="glr">
-      <img src="images/poster-special-landak.webp" alt="Poster special sate landak Kak Mah Sate 3, Lebuhraya Machang – Tanah Merah" loading="lazy">
-      <img src="images/poster-landak.webp" alt="Poster sate landak Kak Mah Sate 3" loading="lazy">
-      <img src="images/poster-menu.webp" alt="Poster pelbagai jenis menu di Kak Mah Sate 3: sate, masakan panas dan western" loading="lazy">
+      <img src="images/galeri-01.webp" alt="Ruang makan luar Kak Mah Sate 3 penuh dengan pelanggan pada waktu malam" width="900" height="506" loading="lazy">
+      <img src="images/galeri-02.webp" alt="Depan Restoran Kak Mah Sate 3 dengan papan tanda hijau dan pelanggan makan di luar" width="900" height="675" loading="lazy">
+      <img src="images/galeri-03.webp" alt="Majlis jamuan dalam bilik makan tertutup Kak Mah Sate 3" width="900" height="508" loading="lazy">
+      <img src="images/galeri-04.webp" alt="Keluarga makan bersama di ruang dalam berhawa dingin dengan mural Kak Mah Sate 3" width="810" height="1080" loading="lazy">
+      <img src="images/galeri-05.webp" alt="Restoran Kak Mah Sate 3 waktu senja dengan pelanggan di meja luar" width="900" height="675" loading="lazy">
+      <img src="images/galeri-06.webp" alt="Pelanggan bergambar di depan mural gerai Kak Mah Sate 3" width="809" height="1080" loading="lazy">
+      <img src="images/galeri-07.webp" alt="Tetamu bergambar di depan mural gerai sate Kak Mah Sate 3" width="900" height="1200" loading="lazy">
+      <img src="images/galeri-08.webp" alt="Kumpulan pelanggan makan di meja panjang Kak Mah Sate 3 pada waktu malam" width="900" height="506" loading="lazy">
+      <img src="images/galeri-09.webp" alt="Kak Mah Sate Tiga, finalis Anugerah Ikon Usahawan Industri Makanan dan Minuman" width="900" height="514" loading="lazy">
+      <img src="images/galeri-10.webp" alt="Gathering kumpulan di depan mural Kak Mah Sate 3" width="900" height="675" loading="lazy">
+      <img src="images/galeri-11.webp" alt="Ruang makan dalam Kak Mah Sate 3 penuh dengan keluarga" width="900" height="506" loading="lazy">
+      <img src="images/galeri-12.webp" alt="Biker gathering dengan superbike di depan Restoran Kak Mah Sate 3" width="900" height="675" loading="lazy">
+      <img src="images/galeri-13.webp" alt="Ramai pelanggan makan di ruang terbuka Kak Mah Sate 3 pada waktu malam" width="900" height="506" loading="lazy">
     </div>
     <p class="ig">Ikuti kami: <b>@kakmahsate3</b></p>
   </div>
