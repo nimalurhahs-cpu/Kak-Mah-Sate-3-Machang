@@ -396,6 +396,11 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 .clr{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:13px;cursor:pointer}
 .clr.arm{background:#b3261e;color:#fff;border-color:#b3261e}
 .qty .rm{width:auto;padding:0 10px;border-radius:999px;font-size:13px;color:#b3261e;margin-left:4px}
+.cara{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.cara figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3);background:#2a1606}
+.cara img{display:block;width:100%;height:auto}
+@media(max-width:860px){.cara{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 4px 14px;margin:0 -4px}.cara figure{flex:0 0 84%;scroll-snap-align:center}.carahint{display:block}}
+.carahint{display:none;text-align:center;margin:-10px 0 14px;opacity:.85;font-weight:700;font-size:14px}
 </style>
 </head>
 <body>
@@ -454,7 +459,7 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 
 <section class="explore">
   <a class="exbox" href="#menu">
-    <span class="extx"><small>Sejak 1995</small>Terokai menu <b>sedap Kak Mah</b></span>
+    <span class="extx"><small>Sejak 1995</small>Terokai menu <b>sedap Kak Mah Sate 3</b></span>
     <span class="exart"><img src="images/sate-platter.webp" alt="Pinggan sate pelbagai jenis dengan nasi impit, timun dan bawang" width="554" height="554" loading="lazy"></span>
   </a>
 </section>
@@ -505,7 +510,7 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 <main class="band" id="menu">
   <div class="wrap">
     <div class="menuhead">
-      <div><h2>Menu Kak Mah</h2><p>Pilih bahagian, tekan <b>Tambah</b>, kemudian ubah kuantiti dengan <b>−</b> dan <b>+</b>.</p></div>
+      <div><h2>Menu Kak Mah Sate 3</h2><p>Pilih bahagian, tekan <b>Tambah</b>, kemudian ubah kuantiti dengan <b>−</b> dan <b>+</b>.</p></div>
       <div class="search"><input id="q" type="search" placeholder="Cari menu, contoh: tomyam" aria-label="Cari menu"></div>
     </div>
     <nav class="tabs" aria-label="Bahagian menu"><div class="tabin" id="tabs" role="tablist"></div></nav>
@@ -556,11 +561,12 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 <section class="steps band" id="cara">
   <div class="wrap">
     <h2>Cara order</h2>
-    <ol>
-      <li><b>Pilih menu</b><p>Tekan Tambah pada hidangan dan minuman yang anda mahu. Untuk minuman, pilih panas atau sejuk.</p></li>
-      <li><b>Semak pesanan</b><p>Buka troli, ubah kuantiti, isi nama dan pilih ambil sendiri, makan di kedai atau penghantaran.</p></li>
-      <li><b>Hantar ke WhatsApp</b><p>Tekan hantar. WhatsApp akan terbuka dengan senarai pesanan dan jumlah harga. Tekan send, siap.</p></li>
-    </ol>
+    <p class="carahint">Leret ke kiri untuk langkah seterusnya →</p>
+    <div class="cara" tabindex="0" aria-label="Tiga langkah cara order, leret untuk lihat">
+      <figure><img src="images/cara-1.webp" alt="Langkah 1, Pilih menu: tekan Tambah pada hidangan dan minuman yang anda mahu. Untuk minuman, pilih panas atau sejuk." width="800" height="875" loading="lazy"></figure>
+      <figure><img src="images/cara-2.webp" alt="Langkah 2, Semak pesanan: buka troli, ubah kuantiti, isi nama dan pilih ambil sendiri, makan di kedai atau penghantaran." width="800" height="1200" loading="lazy"></figure>
+      <figure><img src="images/cara-3.webp" alt="Langkah 3, Hantar ke WhatsApp: tekan Hantar, WhatsApp terbuka dengan senarai pesanan dan jumlah harga. Tekan Send, siap." width="800" height="875" loading="lazy"></figure>
+    </div>
     <div class="ordnow"><a class="btn k xl" href="#menu">ORDER SEKARANG</a></div>
   </div>
 </section>
