@@ -442,6 +442,20 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 .kupi button{min-height:46px;padding:0 16px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:800;cursor:pointer}
 .kupm{margin:6px 0 0;font-size:14px;min-height:0}.kupm.ok{color:#1d7a35;font-weight:700}.kupm.bad{color:#b3261e;font-weight:700}
 .sub2{display:flex;justify-content:space-between;font-size:15px;color:var(--mute);padding:2px 0}.sub2.dsc{color:#1d7a35;font-weight:800}
+.kpop{position:fixed;inset:0;z-index:100;background:rgba(20,8,4,.7);display:grid;place-items:center;padding:16px;animation:kpf .25s ease}
+.kpop[hidden]{display:none}
+body.kpopen{overflow:hidden}
+.kpbox{position:relative;width:min(400px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:kpu .3s ease}
+.kpbox img{display:block;width:100%;height:auto}
+.kpx{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+.kpb{padding:16px 20px 18px;text-align:center}
+.kpb h2{margin:0 0 6px;font-size:21px;color:#b3261e}
+.kpb p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.kpcode{display:inline-block;font:900 30px/1 Archivo,sans-serif;letter-spacing:.14em;color:#b3261e;border:2px dashed #b3261e;border-radius:12px;padding:10px 18px;background:#fff8e6;margin-bottom:12px}
+.kpgo{display:block;width:100%;min-height:50px;font-size:17px}
+.kplater{margin-top:8px;border:0;background:none;color:var(--mute);font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer;padding:8px}
+@keyframes kpf{from{opacity:0}}@keyframes kpu{from{transform:translateY(20px) scale(.96);opacity:0}}
+@media(max-height:700px){.kpbox img{max-height:38vh;object-fit:cover}}
 </style>
 </head>
 <body>
@@ -710,6 +724,19 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
   </div>
 </aside>
 
+<div class="kpop" id="kpop" role="dialog" aria-modal="true" aria-labelledby="kpopT" hidden>
+  <div class="kpbox">
+    <button class="kpx" type="button" id="kpX" aria-label="Tutup">×</button>
+    <img src="images/kupon-pop.webp" alt="Sepanjang cuti sekolah, 10% off untuk semua pelanggan Kak Mah Sate 3" width="640" height="640">
+    <div class="kpb">
+      <h2 id="kpopT">Diskaun 10% untuk semua pelanggan!</h2>
+      <p>Makan di kedai, bungkus atau penghantaran. Guna kod ini semasa order:</p>
+      <div class="kpcode">CUTI10</div>
+      <button class="kbtn kpgo" type="button" id="kpGo">Guna kupon &amp; order sekarang</button>
+      <button class="kplater" type="button" id="kpLater">Nanti dulu</button>
+    </div>
+  </div>
+</div>
 <script>
 /* kupon */
 var KUPON={code:'CUTI10',pct:10,aktif:true};
@@ -1006,6 +1033,15 @@ document.getElementById('kupon').addEventListener('keydown',e=>{if(e.key==='Ente
 document.getElementById('kupUse').addEventListener('click',()=>{if(!kupOn())kupSet(true);toast(`Kod ${KUPON.code} digunakan. Diskaun ${KUPON.pct}% akan ditolak dalam troli.`)});
 if(!KUPON.aktif){const kc=document.getElementById('kupcard');if(kc)kc.hidden=true}
 kupUI();update();
+
+/* pop-up kupon: sekali setiap sesi */
+(function(){const pp=document.getElementById('kpop');if(!pp||!KUPON.aktif)return;let seen=false;try{seen=sessionStorage.getItem('kakmah-kpop')==='1'}catch(e){}
+ const shut=()=>{pp.hidden=true;document.body.classList.remove('kpopen');try{sessionStorage.setItem('kakmah-kpop','1')}catch(e){}};
+ document.getElementById('kpX').addEventListener('click',shut);document.getElementById('kpLater').addEventListener('click',shut);
+ pp.addEventListener('click',e=>{if(e.target===pp)shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden)shut()});
+ document.getElementById('kpGo').addEventListener('click',()=>{shut();if(!kupOn())kupSet(true);toast(`Kod ${KUPON.code} digunakan. Diskaun ${KUPON.pct}% akan ditolak dalam troli.`);document.getElementById('menu').scrollIntoView({behavior:'smooth'})});
+ if(!seen&&!kupOn())setTimeout(()=>{if(document.body.classList.contains('dopen'))return;pp.hidden=false;document.body.classList.add('kpopen');document.getElementById('kpGo').focus({preventScroll:true})},1800);
+})();
 </script>
 </body>
 </html>
