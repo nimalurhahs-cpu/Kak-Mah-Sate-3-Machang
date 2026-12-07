@@ -404,6 +404,19 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 .slide.pic1.fit{position:relative;overflow:hidden}
 .slide.pic1.fit::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(24px) brightness(.7);transform:scale(1.1)}
 .slide.pic1.fit img{position:relative;object-fit:contain}
+.tentang{background:linear-gradient(180deg,#1f0f08,#2c140b);color:#fff}
+.tgin{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.tgimg{margin:0;border-radius:20px;overflow:hidden;border:2px solid var(--kunyit);box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.tgimg img{display:block;width:100%;height:auto}
+.tgk{display:inline-block;background:var(--kunyit);color:#2a1606;font-weight:900;font-size:13px;border-radius:999px;padding:5px 12px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.04em}
+.tgtx h2{font-size:clamp(28px,3.6vw,42px);margin:0 0 12px;color:#fff}.tgtx h2 span{color:var(--kunyit)}
+.tgtx p{color:#ead9c6;margin:0 0 12px;line-height:1.6}
+.tgaw{background:rgba(244,181,49,.12);border:1px solid rgba(244,181,49,.5);border-radius:12px;padding:10px 14px}.tgaw b{color:#ffd77a}
+.tgtx .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:860px){.tgin{grid-template-columns:1fr;gap:22px}}
+.vsnd{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);z-index:3;border:0;border-radius:999px;background:var(--kunyit);color:#2a1606;font-weight:900;font-size:15px;padding:11px 18px;box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer;white-space:nowrap;animation:vpulse 1.6s ease-in-out infinite}
+.vsnd[hidden]{display:none}
+@keyframes vpulse{50%{transform:translateX(-50%) scale(1.06)}}
 </style>
 </head>
 <body>
@@ -419,20 +432,16 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 
 <header class="nav">
   <div class="navin">
-    <nav class="nl" aria-label="Navigasi kiri"><a href="#menu">Menu</a><a href="#set">Set hidangan</a><a href="#bilik">Tempah bilik</a></nav>
+    <nav class="nl" aria-label="Navigasi kiri"><a href="#menu">Menu</a><a href="#bilik">Tempah bilik</a><a href="#servis">Servis</a></nav>
     <button class="mbtn" type="button" id="mbtn" aria-expanded="false" aria-controls="mnav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <a class="logo" href="#top" aria-label="Kak Mah Sate 3, ke atas"><img src="images/logo-bulat.webp" alt="Logo Kak Mah Sate 3" width="360" height="360"></a>
-    <nav class="nr" aria-label="Navigasi kanan"><a href="#lokasi">Lokasi</a><a href="#galeri">Galeri</a><a class="navwa" href="https://wa.me/601137476233" target="_blank" rel="noopener">WhatsApp</a></nav>
+    <nav class="nr" aria-label="Navigasi kanan"><a href="#tentang">Tentang kami</a><a href="#galeri">Galeri</a><a class="navwa" href="https://wa.me/601137476233" target="_blank" rel="noopener">WhatsApp</a></nav>
   </div>
   <nav class="mnav" id="mnav" aria-label="Menu navigasi" hidden>
     <a href="#menu"><b>Tengok menu &amp; order</b><span>Pilih makanan, hantar pesanan melalui WhatsApp</span></a>
-    <a href="#sate"><b>Sate</b><span>Ayam, daging, kambing, wagyu, landak, arnab, rusa</span></a>
     <a href="#bilik"><b>Tempahan bilik</b><span>Untuk majlis, gathering, trainee dan coaching</span></a>
-    <a href="#set"><b>Set hidangan</b><span>Family feast sate, set masakan Thai, western set talam</span></a>
-    <a href="#western"><b>Western &amp; snek</b><span>Chicken chop, pasta, snek, kerabu, dessert</span></a>
     <a href="#servis"><b>Servis kami</b><span>Katering, book sate, gathering, trainee</span></a>
-    <a href="#lokasi"><b>Lokasi &amp; waktu operasi</b><span>Lebuhraya Machang – Tanah Merah</span></a>
-    <a href="#cara"><b>Cara order</b><span>3 langkah mudah</span></a>
+    <a href="#tentang"><b>Tentang kami</b><span>Kisah Kak Mah Sate 3 sejak 1995</span></a>
     <a href="#galeri"><b>Galeri</b><span>Poster dan gambar Kak Mah Sate 3</span></a>
     <a class="mwa" href="https://wa.me/601137476233" target="_blank" rel="noopener">WhatsApp 011-3747 6233</a>
   </nav>
@@ -455,9 +464,10 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
   </div>
   <div class="vid">
     <div class="vbox" id="vbox">
-      <iframe src="https://www.youtube-nocookie.com/embed/8wTT3HbFWag?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=8wTT3HbFWag&amp;playsinline=1&amp;rel=0&amp;controls=1" title="Video Kak Mah Sate 3" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="allowfullscreen"></iframe>
+      <iframe id="yt" src="https://www.youtube-nocookie.com/embed/8wTT3HbFWag?enablejsapi=1&amp;autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=8wTT3HbFWag&amp;playsinline=1&amp;rel=0&amp;controls=1" title="Video Kak Mah Sate 3" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen="allowfullscreen"></iframe>
+      <button class="vsnd" id="vsnd" type="button">🔊 Tekan untuk bunyi</button>
     </div>
-    <p class="vnote">Tekan video untuk berhenti. Tekan ikon pembesar suara untuk bunyi.</p>
+    <p class="vnote">Video berbunyi sebaik sahaja anda sentuh skrin. Tekan video untuk berhenti.</p>
     <a class="vlink" href="https://www.youtube.com/shorts/8wTT3HbFWag" target="_blank" rel="noopener">Buka di YouTube ›</a>
   </div>
   </div>
@@ -574,6 +584,20 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
       <figure><img src="images/cara-3.webp" alt="Langkah 3, Hantar ke WhatsApp: tekan Hantar, WhatsApp terbuka dengan senarai pesanan dan jumlah harga. Tekan Send, siap." width="800" height="875" loading="lazy"></figure>
     </div>
     <div class="ordnow"><a class="btn k xl" href="#menu">ORDER SEKARANG</a></div>
+  </div>
+</section>
+
+<section class="tentang band" id="tentang">
+  <div class="wrap tgin">
+    <figure class="tgimg"><img src="images/hb-finalis.webp" alt="Kak Mah Sate 3 tersenarai sebagai finalis Anugerah Ikon Usahawan Industri Makanan dan Minuman" width="1600" height="759" loading="lazy"></figure>
+    <div class="tgtx">
+      <span class="tgk">Tentang kami</span>
+      <h2>Sate bakar arang <span>sejak 1995</span></h2>
+      <p>Restoran Kak Mah Sate 3 di Machang, Kelantan menghidangkan sate bakar arang sejak 1995. Daripada sate ayam dan daging hinggalah sate kambing, wagyu, landak, arnab dan rusa, setiap cucuk dibakar segar dan dihidang dengan kuah kacang air tangan Kak Mah.</p>
+      <p>Selain sate, kami sediakan masakan panas, western, minuman, set keluarga, bilik makan tertutup untuk majlis dan servis katering.</p>
+      <p class="tgaw"><b>🏆 Finalis Anugerah Ikon Usahawan Industri Makanan &amp; Minuman</b></p>
+      <div class="cta"><a class="btn k" href="#menu">Tengok menu</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=Kak+Mah+Sate+3+Machang" target="_blank" rel="noopener">Lokasi kedai</a></div>
+    </div>
   </div>
 </section>
 
@@ -922,6 +946,16 @@ document.addEventListener('click',e=>{if(!mn.hidden&&!e.target.closest('.nav'))m
 renderMenu();
 update();
 }
+
+/* video: bunyi automatik pada sentuhan pertama */
+(function(){const f=document.getElementById('yt'),b=document.getElementById('vsnd');if(!f)return;let on=false;
+const cmd=(c,a)=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:c,args:a||[]}),'*')}catch(e){}};
+f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'yt'}),'*')}catch(e){}});
+function unmute(){if(on)return;on=true;cmd('unMute');cmd('setVolume',[100]);cmd('playVideo');if(b)b.hidden=true;['pointerdown','touchend','keydown','click'].forEach(t=>document.removeEventListener(t,unmute,true))}
+['pointerdown','touchend','keydown','click'].forEach(t=>document.addEventListener(t,unmute,true));
+if(b)b.addEventListener('click',unmute);
+window.addEventListener('message',e=>{if(!/youtube/.test(e.origin))return;try{const d=JSON.parse(e.data);if(d.info&&d.info.muted===false&&b){b.hidden=true;on=true}}catch(_){}});
+})();
 </script>
 </body>
 </html>
