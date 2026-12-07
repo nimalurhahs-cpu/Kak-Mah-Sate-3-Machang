@@ -458,6 +458,33 @@ body.kpopen{overflow:hidden}
 @media(max-height:700px){.kpbox img{max-height:38vh;object-fit:cover}}
 .tgsig{font-style:italic;color:#fff!important;border-left:3px solid var(--kunyit);padding-left:12px}.tgsig b{color:var(--kunyit);font-style:normal}
 .tgin{align-items:start}.tgimg{position:sticky;top:90px}@media(max-width:860px){.tgimg{position:static}}
+/* ===== animasi ===== */
+.rvon .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease var(--d,0ms),transform .6s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.rvon .rv.in{opacity:1;transform:none}
+@keyframes cardin{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.sec:not([hidden]) .card{animation:cardin .45s cubic-bezier(.2,.7,.2,1) both}
+.sec .card:nth-child(2){animation-delay:.05s}.sec .card:nth-child(3){animation-delay:.1s}.sec .card:nth-child(4){animation-delay:.15s}.sec .card:nth-child(5){animation-delay:.2s}.sec .card:nth-child(6){animation-delay:.25s}.sec .card:nth-child(n+7){animation-delay:.3s}
+.card .pic{overflow:hidden}.card .pic img{transition:transform .5s cubic-bezier(.2,.7,.2,1);cursor:zoom-in}
+@media(hover:hover){.card:hover .pic img{transform:scale(1.08)}.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.18)}}
+.gs img,.cara img,.sv>img,.spc img,.tgimg img{cursor:zoom-in}
+.cara figure{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,opacity .5s}
+@media(min-width:861px){.cara figure{opacity:.82;transform:scale(.96)}.cara figure.on{opacity:1;transform:scale(1.03);box-shadow:0 0 0 3px #f4b531,0 18px 40px rgba(0,0,0,.4)}}
+@media(max-width:860px){.cara figure{transform:scale(.94);opacity:.75}.cara figure.on{transform:none;opacity:1}}
+.cdots{display:flex;justify-content:center;gap:8px;margin:16px 0 4px}
+.cdots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.5);cursor:pointer;transition:width .25s,background .25s}
+.cdots button[aria-current=true]{width:30px;background:#f4b531}
+.lbx{position:fixed;inset:0;z-index:120;background:rgba(10,4,2,0);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 20px;transition:background .22s}
+.lbx[hidden]{display:none}.lbx.on{background:rgba(10,4,2,.92)}
+.lbs{max-width:min(1100px,100%);max-height:calc(100vh - 140px);overflow:hidden;border-radius:16px;touch-action:pinch-zoom}
+.lbs img{display:block;max-width:100%;max-height:calc(100vh - 140px);margin:auto;transform:scale(.85);opacity:0;transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .22s;cursor:zoom-in;border-radius:16px}
+.lbx.on .lbs img{transform:none;opacity:1}
+.lbx.zm .lbs{overflow:auto;width:100%;height:calc(100vh - 140px)}
+.lbx.zm .lbs img{max-width:none;max-height:none;width:220%;cursor:zoom-out;border-radius:0}
+@media(min-width:861px){.lbx.zm .lbs img{width:170%}}
+.lbc{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.lbt{color:#fff;font-weight:800;font-size:17px;margin:12px 0 2px;text-align:center}
+.lbh{color:#cdb8a2;font-size:13px;margin:0;text-align:center}
+@media (prefers-reduced-motion:reduce){.sec .card{animation:none!important}.cara figure,.card .pic img,.lbs img{transition:none!important}}
 </style>
 </head>
 <body>
@@ -628,6 +655,7 @@ body.kpopen{overflow:hidden}
       <figure><img src="images/cara-2.webp" alt="Langkah 2, Semak pesanan: buka troli, ubah kuantiti, isi nama dan pilih ambil sendiri, makan di kedai atau penghantaran." width="800" height="1200" loading="lazy"><figcaption><span class="cn">2</span><b>Semak pesanan</b><p>Buka troli, ubah kuantiti, isi nama dan pilih ambil sendiri, makan di kedai atau penghantaran.</p></figcaption></figure>
       <figure><img src="images/cara-3.webp" alt="Langkah 3, Hantar ke WhatsApp: tekan Hantar, WhatsApp terbuka dengan senarai pesanan dan jumlah harga. Tekan Send, siap." width="800" height="875" loading="lazy"><figcaption><span class="cn">3</span><b>Hantar ke WhatsApp</b><p>Tekan hantar. WhatsApp akan terbuka dengan senarai pesanan dan jumlah harga. Tekan send, siap.</p></figcaption></figure>
     </div>
+    <div class="cdots" id="cdots" aria-label="Pilih langkah"></div>
     <div class="ordnow"><a class="btn k xl" href="#menu">ORDER SEKARANG</a></div>
   </div>
 </section>
@@ -742,6 +770,12 @@ body.kpopen{overflow:hidden}
       <button class="kplater" type="button" id="kpLater">Nanti dulu</button>
     </div>
   </div>
+</div>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Gambar dibesarkan" hidden>
+  <button class="lbc" type="button" id="lbc" aria-label="Tutup">×</button>
+  <div class="lbs" id="lbs"><img id="lbi" alt=""></div>
+  <p class="lbt" id="lbt"></p>
+  <p class="lbh">Tekan gambar untuk zoom lagi · tekan × untuk tutup</p>
 </div>
 <script>
 /* kupon */
@@ -1053,6 +1087,47 @@ kupUI();update();
  pp.addEventListener('click',e=>{if(e.target===pp)shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pp.hidden)shut()});
  document.getElementById('kpGo').addEventListener('click',()=>{shut();if(!kupOn())kupSet(true);toast(`Kod ${KUPON.code} digunakan. Diskaun ${KUPON.pct}% akan ditolak dalam troli.`);document.getElementById('menu').scrollIntoView({behavior:'smooth'})});
  if(!seen&&!kupOn())setTimeout(()=>{if(document.body.classList.contains('dopen'))return;pp.hidden=false;document.body.classList.add('kpopen');document.getElementById('kpGo').focus({preventScroll:true})},1800);
+})();
+
+/* ===== animasi & transisi ===== */
+(function(){
+ const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* cara order: slaid automatik */
+ const c=document.querySelector('.cara'),cd=document.getElementById('cdots');
+ if(c&&cd){const figs=[...c.querySelectorAll('figure')];let k=0,tm,paused=false;
+  cd.innerHTML=figs.map((_,j)=>`<button type="button" aria-label="Langkah ${j+1}" data-k="${j}"></button>`).join('');
+  const dots=[...cd.children];
+  const scrolly=()=>c.scrollWidth>c.clientWidth+5;
+  const show=(j,scroll)=>{k=(j+figs.length)%figs.length;figs.forEach((f,x)=>f.classList.toggle('on',x===k));dots.forEach((d,x)=>d.setAttribute('aria-current',x===k?'true':'false'));
+   if(scroll&&scrolly())c.scrollTo({left:figs[k].offsetLeft-c.offsetLeft-(c.clientWidth-figs[k].offsetWidth)/2,behavior:RM?'auto':'smooth'})};
+  const tick=()=>{if(!paused)show(k+1,true)};
+  const start=()=>{clearInterval(tm);tm=setInterval(tick,4000)};
+  dots.forEach(d=>d.addEventListener('click',()=>{show(+d.dataset.k,true);start()}));
+  let st;c.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{if(!scrolly())return;const mid=c.scrollLeft+c.clientWidth/2;let best=0,bd=1e9;figs.forEach((f,x)=>{const m=f.offsetLeft-c.offsetLeft+f.offsetWidth/2,dd=Math.abs(m-mid);if(dd<bd){bd=dd;best=x}});show(best,false)},120)},{passive:true});
+  ['pointerdown','mouseenter','focusin'].forEach(t=>c.addEventListener(t,()=>{paused=true}));
+  ['mouseleave','focusout'].forEach(t=>c.addEventListener(t,()=>{paused=false}));
+  c.addEventListener('touchend',()=>{setTimeout(()=>{paused=false;start()},3000)},{passive:true});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)start();else clearInterval(tm)}),{threshold:.3}).observe(c);else start();
+  show(0,false)}
+ /* lightbox: tekan gambar untuk zoom */
+ const L=document.getElementById('lbx'),LI=document.getElementById('lbi'),LT=document.getElementById('lbt'),LS=document.getElementById('lbs');
+ const SEL='.card .pic img,.gs img,.cara img,.sv>img,.spc img,.tgimg img';
+ let last=null;
+ const openL=img=>{last=img;LI.src=img.currentSrc||img.src;LI.alt=img.alt;const card=img.closest('.card');
+  LT.textContent=card?(card.querySelector('h4')?.textContent||'')+(card.querySelector('.row')?.textContent.match(/RM[\d.]+/)?' · '+card.querySelector('.row').textContent.match(/RM[\d.]+/)[0]:''):img.alt;
+  L.classList.remove('zm');L.hidden=false;document.body.classList.add('kpopen');requestAnimationFrame(()=>L.classList.add('on'));document.getElementById('lbc').focus({preventScroll:true})};
+ const closeL=()=>{L.classList.remove('on');setTimeout(()=>{L.hidden=true;document.body.classList.remove('kpopen');LI.src=''},220);if(last)last.focus&&0};
+ document.addEventListener('click',e=>{const img=e.target.closest(SEL);if(!img||e.defaultPrevented)return;if(img.closest('a.slide'))return;e.preventDefault();openL(img)});
+ document.getElementById('lbc').addEventListener('click',closeL);
+ L.addEventListener('click',e=>{if(e.target===L||e.target===LS&&!L.classList.contains('zm'))closeL()});
+ LI.addEventListener('click',e=>{e.stopPropagation();const z=L.classList.toggle('zm');if(z){const r=LI.getBoundingClientRect();const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;requestAnimationFrame(()=>{LS.scrollLeft=fx*LS.scrollWidth-LS.clientWidth/2;LS.scrollTop=fy*LS.scrollHeight-LS.clientHeight/2})}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!L.hidden)closeL()});
+ /* muncul perlahan bila skrol */
+ if(!RM&&'IntersectionObserver' in window){const els=document.querySelectorAll('.band h2,.sph,.svh,.sv,.spc,.kupcard,.tgimg,.tgtx>*,.gcar,.stin>*,.cara,.ordnow,.svcta');
+  document.documentElement.classList.add('rvon');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach((el,x)=>{el.classList.add('rv');el.style.setProperty('--d',((x%4)*70)+'ms');io.observe(el)});
+  setTimeout(()=>els.forEach(el=>el.classList.add('in')),8000)}
 })();
 </script>
 </body>
