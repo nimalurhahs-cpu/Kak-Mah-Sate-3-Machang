@@ -1023,13 +1023,19 @@ update();
 }
 
 /* video: bunyi automatik pada sentuhan pertama */
-(function(){const f=document.getElementById('yt'),b=document.getElementById('vsnd');if(!f)return;let on=false;
-const cmd=(c,a)=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:c,args:a||[]}),'*')}catch(e){}};
-f.addEventListener('load',()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:'yt'}),'*')}catch(e){}});
-function unmute(){if(on)return;on=true;cmd('unMute');cmd('setVolume',[100]);cmd('playVideo');if(b)b.hidden=true;['pointerdown','touchend','keydown','click'].forEach(t=>document.removeEventListener(t,unmute,true))}
-['pointerdown','touchend','keydown','click'].forEach(t=>document.addEventListener(t,unmute,true));
-if(b)b.addEventListener('click',unmute);
-window.addEventListener('message',e=>{if(!/youtube/.test(e.origin))return;try{const d=JSON.parse(e.data);if(d.info&&d.info.muted===false&&b){b.hidden=true;on=true}}catch(_){}});
+(function(){const f=document.getElementById('yt'),b=document.getElementById('vsnd');if(!f)return;let done=false;
+const send=o=>{try{f.contentWindow.postMessage(JSON.stringify(o),'*')}catch(e){}};
+const cmd=(c,a)=>send({event:'command',func:c,args:a||[]});
+const hello=()=>send({event:'listening',id:'yt',channel:'widget'});
+f.addEventListener('load',()=>{hello();setTimeout(hello,800);setTimeout(hello,2500)});
+const EV=['click','touchend','pointerup','keydown','mousedown'];
+function tryUnmute(){if(done)return;cmd('unMute');cmd('setVolume',[100]);cmd('playVideo');
+ setTimeout(()=>{cmd('getMuted')},300)}
+function finish(){done=true;if(b)b.hidden=true;EV.forEach(t=>document.removeEventListener(t,tryUnmute,true))}
+EV.forEach(t=>document.addEventListener(t,tryUnmute,true));
+if(b)b.addEventListener('click',tryUnmute);
+window.addEventListener('message',e=>{if(!/youtube/.test(e.origin))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}
+ if(d&&d.info&&d.info.muted===false&&d.info.volume>0)finish()});
 })();
 
 /* kupon: butang */
