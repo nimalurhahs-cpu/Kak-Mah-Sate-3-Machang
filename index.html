@@ -401,6 +401,9 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 .cara img{display:block;width:100%;height:auto}
 @media(max-width:860px){.cara{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 4px 14px;margin:0 -4px}.cara figure{flex:0 0 84%;scroll-snap-align:center}.carahint{display:block}}
 .carahint{display:none;text-align:center;margin:-10px 0 14px;opacity:.85;font-weight:700;font-size:14px}
+.slide.pic1.fit{position:relative;overflow:hidden}
+.slide.pic1.fit::before{content:"";position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(24px) brightness(.7);transform:scale(1.1)}
+.slide.pic1.fit img{position:relative;object-fit:contain}
 </style>
 </head>
 <body>
@@ -440,6 +443,9 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
   <div class="hgrid">
   <div class="car">
   <div class="slides" id="slides" tabindex="0" aria-roledescription="carousel">
+    <a class="slide pic1 fit" href="#menu" style="--bg:url(images/hb-finalis.webp)" aria-roledescription="slide" aria-label="Tahniah Kak Mah Sate 3, finalis Anugerah Ikon Usahawan Industri Makanan dan Minuman"><img src="images/hb-finalis.webp" alt="Tahniah Kak Mah Sate 3 kerana telah tersenarai dalam Finalis Anugerah Ikon Usahawan Industri Makanan dan Minuman" width="1600" height="900"></a>
+    <a class="slide pic1 fit" href="#menu" style="--bg:url(images/hb-diskaun.webp)" aria-roledescription="slide" aria-label="Sepanjang cuti sekolah, diskaun 10 peratus untuk makan di Kak Mah Sate 3"><picture><source media="(max-width:700px)" srcset="images/hb-diskaun-m.webp"><img src="images/hb-diskaun.webp" alt="Sepanjang cuti sekolah ini, 10% off untuk makan di Kak Mah Sate 3. Semua pelanggan akan dapat diskaun 10%. Jom datang sekarang!" width="1800" height="600" loading="lazy"></picture></a>
+    <a class="slide pic1 fit" href="#bilik" style="--bg:url(images/hb-bilik.webp)" aria-roledescription="slide" aria-label="Tempahan bilik makan untuk majlis keluarga, jamuan kecil, mesyuarat dan sambutan istimewa"><img src="images/hb-bilik.webp" alt="Tempahan bilik makan Kak Mah Sate 3, sesuai untuk majlis keluarga, jamuan kecil, mesyuarat dan perjumpaan, sambutan istimewa. Kami sediakan papan putih, speaker dan mikrofon" width="1800" height="600" loading="lazy"></a>
     <a class="slide pic1" href="#sate" aria-roledescription="slide" aria-label="Mace-mace jenis sate ado: sate ayam, daging, wagyu, landak, arnab, rusa. Buka 4 petang hingga 12 malam setiap hari kecuali Selasa"><picture><source media="(max-width:700px)" srcset="images/banner-sate-m.webp"><img src="images/banner-sate.webp" alt="Restoran Kak Mah Sate 3: mace-mace jenis sate ado. Sate ayam, daging, wagyu, landak, arnab dan rusa. Waktu operasi 4.00 petang hingga 12.00 malam, setiap hari kecuali Selasa" width="1600" height="759"></picture></a>
     <a class="slide pic1" href="#servis" aria-roledescription="slide" aria-label="Servis kami: biker gathering, trainee dan coaching, katering dan book sate, gathering syarikat dan keluarga"><picture><source media="(max-width:700px)" srcset="images/banner-servis-m.webp"><img src="images/banner-servis.webp" alt="Servis Kak Mah Sate 3: biker gathering, trainee atau coaching, katering atau book sate, gathering syarikat atau keluarga. Tempahan 011-3747 6233" width="1600" height="759" loading="lazy"></picture></a>
   </div>
