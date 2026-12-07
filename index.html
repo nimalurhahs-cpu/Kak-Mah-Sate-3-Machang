@@ -417,6 +417,12 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
 .vsnd{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);z-index:3;border:0;border-radius:999px;background:var(--kunyit);color:#2a1606;font-weight:900;font-size:15px;padding:11px 18px;box-shadow:0 6px 18px rgba(0,0,0,.45);cursor:pointer;white-space:nowrap;animation:vpulse 1.6s ease-in-out infinite}
 .vsnd[hidden]{display:none}
 @keyframes vpulse{50%{transform:translateX(-50%) scale(1.06)}}
+.cara figcaption{padding:14px 16px 16px;background:#fff;color:var(--ink);display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start}
+.cara figcaption .cn{grid-row:span 2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:900 16px Archivo,sans-serif}
+.steps .cara figcaption b{font-size:17px;display:block;color:#2a1606!important}
+.steps .cara figcaption p{margin:2px 0 0;color:#5b4a3e!important;opacity:1;font-size:15px;line-height:1.45}
+.cara figure{display:flex;flex-direction:column}
+@media(max-width:860px){.steps .carahint{display:block;color:#fff!important}}
 </style>
 </head>
 <body>
@@ -579,9 +585,9 @@ footer .wrap.fg{display:grid;align-items:start}footer .wrap.fcopy{display:block}
     <h2>Cara order</h2>
     <p class="carahint">Leret ke kiri untuk langkah seterusnya →</p>
     <div class="cara" tabindex="0" aria-label="Tiga langkah cara order, leret untuk lihat">
-      <figure><img src="images/cara-1.webp" alt="Langkah 1, Pilih menu: tekan Tambah pada hidangan dan minuman yang anda mahu. Untuk minuman, pilih panas atau sejuk." width="800" height="875" loading="lazy"></figure>
-      <figure><img src="images/cara-2.webp" alt="Langkah 2, Semak pesanan: buka troli, ubah kuantiti, isi nama dan pilih ambil sendiri, makan di kedai atau penghantaran." width="800" height="1200" loading="lazy"></figure>
-      <figure><img src="images/cara-3.webp" alt="Langkah 3, Hantar ke WhatsApp: tekan Hantar, WhatsApp terbuka dengan senarai pesanan dan jumlah harga. Tekan Send, siap." width="800" height="875" loading="lazy"></figure>
+      <figure><img src="images/cara-1.webp" alt="Langkah 1, Pilih menu: tekan Tambah pada hidangan dan minuman yang anda mahu. Untuk minuman, pilih panas atau sejuk." width="800" height="875" loading="lazy"><figcaption><span class="cn">1</span><b>Pilih menu</b><p>Tekan Tambah pada hidangan dan minuman yang anda mahu. Untuk minuman, pilih panas atau sejuk.</p></figcaption></figure>
+      <figure><img src="images/cara-2.webp" alt="Langkah 2, Semak pesanan: buka troli, ubah kuantiti, isi nama dan pilih ambil sendiri, makan di kedai atau penghantaran." width="800" height="1200" loading="lazy"><figcaption><span class="cn">2</span><b>Semak pesanan</b><p>Buka troli, ubah kuantiti, isi nama dan pilih ambil sendiri, makan di kedai atau penghantaran.</p></figcaption></figure>
+      <figure><img src="images/cara-3.webp" alt="Langkah 3, Hantar ke WhatsApp: tekan Hantar, WhatsApp terbuka dengan senarai pesanan dan jumlah harga. Tekan Send, siap." width="800" height="875" loading="lazy"><figcaption><span class="cn">3</span><b>Hantar ke WhatsApp</b><p>Tekan hantar. WhatsApp akan terbuka dengan senarai pesanan dan jumlah harga. Tekan send, siap.</p></figcaption></figure>
     </div>
     <div class="ordnow"><a class="btn k xl" href="#menu">ORDER SEKARANG</a></div>
   </div>
